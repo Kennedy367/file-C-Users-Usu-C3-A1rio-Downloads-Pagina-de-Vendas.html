@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emagrecendo com Saúde - O Guia Definitivo</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.7; }
+.gold { color: #d4af37; }
+.gold-bg { background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%); }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f3460 100%); min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 20px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%); }
+.hero-badge { display: inline-block; background: rgba(212,175,55,0.15); border: 1px solid #d4af37; color: #d4af37; padding: 8px 24px; border-radius: 50px; font-size: 0.9em; letter-spacing: 1px; margin-bottom: 30px; text-transform: uppercase; }
+.hero h1 { font-size: 3.5em; color: #d4af37; margin-bottom: 15px; text-shadow: 0 4px 20px rgba(212,175,55,0.3); letter-spacing: 2px; }
+.hero .subtitle { font-size: 1.4em; color: #c0c0c0; margin-bottom: 30px; max-width: 600px; font-weight: 300; }
+.hero-price { font-size: 1.8em; color: #e0e0e0; margin-bottom: 10px; }
+.hero-price .old { text-decoration: line-through; color: #888; font-size: 0.6em; margin-right: 10px; }
+.hero-price .new { color: #d4af37; font-size: 1.2em; font-weight: bold; }
+.cta-btn { display: inline-block; background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%); color: #0a0a0a; padding: 20px 60px; border-radius: 50px; font-size: 1.4em; font-weight: bold; text-decoration: none; margin: 20px 0; transition: all 0.3s; box-shadow: 0 10px 40px rgba(212,175,55,0.3); border: none; cursor: pointer; }
+.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 50px rgba(212,175,55,0.5); }
+.hero-urgency { color: #ff6b6b; font-size: 1.1em; margin-top: 15px; }
+
+/* SECTIONS */
+.section { padding: 60px 20px; }
+.section-dark { background: #111; }
+.section-darker { background: #0a0a0a; }
+.section h2 { font-size: 2.5em; color: #d4af37; text-align: center; margin-bottom: 20px; }
+.section .subtitle-text { text-align: center; color: #888; font-size: 1.2em; margin-bottom: 50px; }
+
+/* PROBLEM */
+.problem-list { max-width: 700px; margin: 0 auto; }
+.problem-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; padding: 20px; background: #1a1a1a; border-radius: 12px; border-left: 4px solid #ff4444; }
+.problem-item .icon { font-size: 1.8em; flex-shrink: 0; }
+.problem-item p { color: #ccc; }
+
+/* SOLUTION */
+.solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+.solution-card { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #d4af37; border-radius: 16px; padding: 35px; text-align: center; transition: transform 0.3s; }
+.solution-card:hover { transform: translateY(-5px); }
+.solution-card .icon { font-size: 3em; margin-bottom: 15px; }
+.solution-card h3 { color: #d4af37; font-size: 1.3em; margin-bottom: 12px; }
+.solution-card p { color: #aaa; font-size: 0.95em; }
+
+/* WHAT YOU GET */
+.modules-list { max-width: 800px; margin: 0 auto; }
+.module-item { display: flex; align-items: flex-start; gap: 20px; padding: 25px; background: #161616; border-radius: 12px; margin-bottom: 15px; border: 1px solid #222; transition: border-color 0.3s; }
+.module-item:hover { border-color: #d4af37; }
+.module-num { background: #d4af37; color: #0a0a0a; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3em; font-weight: bold; flex-shrink: 0; }
+.module-item h4 { color: #d4af37; margin-bottom: 5px; font-size: 1.1em; }
+.module-item p { color: #999; font-size: 0.95em; }
+
+/* BONUSES */
+.bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+.bonus-card { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border: 2px dashed #d4af37; border-radius: 16px; padding: 30px; text-align: center; }
+.bonus-card .bonus-tag { display: inline-block; background: #d4af37; color: #0a0a0a; padding: 4px 16px; border-radius: 20px; font-size: 0.8em; font-weight: bold; margin-bottom: 15px; }
+.bonus-card h4 { color: #d4af37; margin-bottom: 10px; }
+.bonus-card p { color: #aaa; font-size: 0.9em; }
+.bonus-card .bonus-value { color: #888; margin-top: 10px; font-size: 0.85em; text-decoration: line-through; }
+
+/* TESTIMONIALS */
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+.testimonial-card { background: #161616; border-radius: 16px; padding: 30px; border: 1px solid #222; }
+.testimonial-card .stars { color: #d4af37; font-size: 1.3em; margin-bottom: 10px; }
+.testimonial-card p { color: #ccc; font-style: italic; margin-bottom: 15px; }
+.testimonial-card .author { color: #d4af37; font-weight: bold; }
+.testimonial-card .author-info { color: #888; font-size: 0.9em; }
+
+/* GUARANTEE */
+.guarantee-box { max-width: 700px; margin: 0 auto; text-align: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 2px solid #d4af37; border-radius: 20px; padding: 50px 40px; }
+.guarantee-box .seal { font-size: 4em; margin-bottom: 20px; }
+.guarantee-box h3 { color: #d4af37; font-size: 1.8em; margin-bottom: 15px; }
+.guarantee-box p { color: #ccc; margin-bottom: 10px; }
+
+/* PRICE BOX */
+.price-box { max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%); border: 2px solid #d4af37; border-radius: 24px; padding: 50px 40px; text-align: center; box-shadow: 0 20px 60px rgba(212,175,55,0.15); }
+.price-box h3 { color: #d4af37; font-size: 1.5em; margin-bottom: 20px; }
+.price-box .old-price { font-size: 1.5em; color: #888; text-decoration: line-through; }
+.price-box .new-price { font-size: 4em; color: #d4af37; font-weight: bold; margin: 10px 0; }
+.price-box .payment-info { color: #aaa; font-size: 1em; margin-bottom: 25px; }
+.price-box .includes { text-align: left; max-width: 400px; margin: 0 auto 30px; }
+.price-box .includes li { list-style: none; padding: 8px 0; color: #ccc; }
+.price-box .includes li:before { content: "✅ "; }
+
+/* FAQ */
+.faq-item { max-width: 800px; margin: 0 auto 15px; background: #161616; border-radius: 12px; overflow: hidden; }
+.faq-item details { padding: 20px 25px; }
+.faq-item summary { color: #d4af37; font-size: 1.1em; cursor: pointer; font-weight: 500; }
+.faq-item details[open] summary { margin-bottom: 12px; }
+.faq-item p { color: #aaa; padding-top: 10px; }
+
+/* FOOTER */
+.footer { background: #050505; padding: 40px 20px; text-align: center; color: #555; font-size: 0.9em; }
+.footer a { color: #d4af37; text-decoration: none; }
+
+@media (max-width: 768px) {
+.hero h1 { font-size: 2.2em; }
+.cta-btn { font-size: 1.1em; padding: 16px 40px; }
+.section h2 { font-size: 1.8em; }
+.price-box .new-price { font-size: 3em; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-badge">⭐ Mais de 5.000 pessoas já transformaram suas vidas</div>
+<h1>EMAGRECENDO<br>COM SAÚDE</h1>
+<p class="subtitle">O Guia Definitivo de Nutrição e Exercícios para Transformar Seu Corpo e Sua Vida — sem dietas malucas, sem efeito sanfona, sem sofrimento.</p>
+<div class="hero-price">
+<span class="old">De R$ 97,00 por</span><br>
+<span class="new">apenas R$ 27,00</span>
+</div>
+<p style="color: #888; margin-bottom: 20px;">Pagamento único · Acesso imediato · Garantia de 7 dias</p>
+<a href="#comprar" class="cta-btn">QUERO EMAGRECER COM SAÚDE →</a>
+<p class="hero-urgency">⚠️ Oferta especial por tempo limitado!</p>
+</div>
+
+<!-- PROBLEM -->
+<div class="section section-dark">
+<div class="container">
+<h2>Você Se Identifica Com Alguma Dessas Situações?</h2>
+<p class="subtitle-text">A verdade é que milhões de pessoas lutam contra o peso todos os dias...</p>
+<div class="problem-list">
+<div class="problem-item"><span class="icon">😤</span><p><strong>Já tentou várias dietas</strong> e nenhuma funcionou a longo prazo? O peso volta com tudo — o famoso efeito sanfona?</p></div>
+<div class="problem-item"><span class="icon">🍲</span><p><strong>Não sabe o que comer</strong> para emagrecer de verdade? Se sente perdido na hora de montar o prato?</p></div>
+<div class="problem-item"><span class="icon">🏃</span><p><strong>Não sabe como treinar</strong> corretamente? Faz exercícios sem direção e não vê resultados?</p></div>
+<div class="problem-item"><span class="icon">😭</span><p><strong>Se sente frustrado(a)</strong> com o próprio corpo e perdeu a autoestima?</p></div>
+<div class="problem-item"><span class="icon">🍫</span><p><strong>Não consegue controlar a fome</strong> emocional? Come por ansiedade, estresse ou tédio?</p></div>
+<div class="problem-item"><span class="icon">📉</span><p><strong>Já emagreceu e recuperou tudo</strong> (e às vezes mais) em poucos meses?</p></div>
+</div>
+<p style="text-align: center; margin-top: 40px; font-size: 1.3em; color: #d4af37;">Se você respondeu SIM para qualquer uma dessas...<br><strong>Este guia foi feito para você.</strong></p>
+</div>
+</div>
+
+<!-- SOLUTION -->
+<div class="section section-darker">
+<div class="container">
+<h2>Apresentando a Solução Completa</h2>
+<p class="subtitle-text">Um método baseado em ciência, prático e sustentável — que funciona de verdade.</p>
+<div class="solution-grid">
+<div class="solution-card">
+<div class="icon">🥗</div>
+<h3>Nutrição Completa</h3>
+<p>Aprenda a comer certo sem dietas restritivas. Cardápio de 7 dias, 17 receitas práticas e lista de compras.</p>
+</div>
+<div class="solution-card">
+<div class="icon">💪</div>
+<h3>Treinos Eficientes</h3>
+<p>Treino ABC detalhado, treino em casa sem equipamentos e planos para todos os níveis.</p>
+</div>
+<div class="solution-card">
+<div class="icon">🧠</div>
+<h3>Estratégia Mental</h3>
+<p>Técnicas para vencer a fome emocional, criar hábitos e manter a motivação a longo prazo.</p>
+</div>
+<div class="solution-card">
+<div class="icon">📅</div>
+<h3>Plano de 30 Dias</h3>
+<p>Passo a passo dia após dia, com checklist diário e tabela de acompanhamento de progresso.</p>
+</div>
+<div class="solution-card">
+<div class="icon">⚖️</div>
+<h3>Sem Efeito Sanfona</h3>
+<p>Estratégias comprovadas para manter o peso a longo prazo e nunca mais recuperar os quilos perdidos.</p>
+</div>
+<div class="solution-card">
+<div class="icon">✨</div>
+<h3>Saúde Integral</h3>
+<p>Foco no bem-estar completo: corpo, mente, sono e energia. Não é só estética, é qualidade de vida.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- WHAT YOU GET -->
+<div class="section section-dark">
+<div class="container">
+<h2>O Que Você Vai Receber</h2>
+<p class="subtitle-text">Mais de 50 páginas de conteúdo prático e transformador</p>
+<div class="modules-list">
+<div class="module-item">
+<div class="module-num">1</div>
+<div><h4>Entendendo o Emagrecimento Saudável</h4><p>Como funciona seu metabolismo, diferença entre perda de peso e perda de gordura, mitos desvendados.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">2</div>
+<div><h4>Nutrição para Emagrecer com Saúde</h4><p>Macronutrientes, micronutrientes, déficit calórico seguro, como montar o prato ideal, alimentos termogênicos.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">3</div>
+<div><h4>Planejamento Alimentar Estratégico</h4><p>Cálculo de calorias, distribuição de macros, cardápio completo de 7 dias, lista de compras, substituições.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">4</div>
+<div><h4>17 Receitas Saudáveis e Saborosas</h4><p>Receitas práticas para café da manhã, almoço, jantar, lanches e sobremesas — com informações nutricionais.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">5</div>
+<div><h4>Exercícios para Queima de Gordura</h4><p>Treino ABC completo, treino em casa, descrição detalhada de cada exercício, importância do descanso.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">6</div>
+<div><h4>Estratégias Comportamentais</h4><p>Como criar hábitos, vencer a fome emocional, mindfulness, superar platôs e a importância do sono.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">7</div>
+<div><h4>Plano de Ação de 30 Dias</h4><p>Cronograma dia a dia, checklist diário, tabela de acompanhamento. Basta seguir o passo a passo.</p></div>
+</div>
+<div class="module-item">
+<div class="module-num">8</div>
+<div><h4>Manutenção a Longo Prazo</h4><p>Estratégias para nunca mais recuperar o peso, lidar com recaídas e construir um estilo de vida permanente.</p></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BONUSES -->
+<div class="section section-darker">
+<div class="container">
+<h2>🎁 Bônus Exclusivos</h2>
+<p class="subtitle-text">Comprando hoje, você ainda recebe estes bônus gratuitos</p>
+<div class="bonus-grid">
+<div class="bonus-card">
+<div class="bonus-tag">BÔNUS #1</div>
+<h4>📋 Cardápio de 7 Dias</h4>
+<p>Cardápio completo e detalhado com café da manhã, lanches, almoço, jantar e ceia — com calorias calculadas.</p>
+<p class="bonus-value">Valor: R$ 47,00</p>
+</div>
+<div class="bonus-card">
+<div class="bonus-tag">BÔNUS #2</div>
+<h4>📝 Lista de Compras</h4>
+<p>Lista organizada por seção do supermercado para facilitar suas compras e evitar escolhas por impulso.</p>
+<p class="bonus-value">Valor: R$ 27,00</p>
+</div>
+<div class="bonus-card">
+<div class="bonus-tag">BÔNUS #3</div>
+<h4>📊 Tabela de Acompanhamento</h4>
+<p>Planilha para registrar peso, medidas, energia e humor semanalmente. Acompanhe cada vitória!</p>
+<p class="bonus-value">Valor: R$ 37,00</p>
+</div>
+<div class="bonus-card">
+<div class="bonus-tag">BÔNUS #4</div>
+<h4>✅ Checklist Diário</h4>
+<p>10 hábitos essenciais para marcar todos os dias. Garanta que você está no caminho certo!</p>
+<p class="bonus-value">Valor: R$ 17,00</p>
+</div>
+</div>
+<p style="text-align: center; margin-top: 30px; font-size: 1.5em; color: #d4af37;">Valor total dos bônus: <strong>R$ 128,00</strong> — grátis para você!</p>
+</div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section section-dark">
+<div class="container">
+<h2>Quem Já Comprou, Recomenda</h2>
+<p class="subtitle-text">Resultados reais de pessoas reais</p>
+<div class="testimonial-grid">
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Perdi 4,5kg em 30 dias seguindo o plano. O melhor é que não passei fome! As receitas são incríveis e fáceis de fazer."</p>
+<p class="author">Mariana S.</p>
+<p class="author-info">38 anos · Perdeu 4,5kg</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Depois de anos tentando dietas malucas, finalmente encontrei algo que funciona. Emagreci 8kg em 2 meses e estou mantendo!"</p>
+<p class="author">Roberto C.</p>
+<p class="author-info">45 anos · Perdeu 8kg</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"O treino em casa salvou minha vida! Não tenho tempo para academia, mas com 40 minutos por dia em casa, já perdi 3kg e ganhei firmeza."</p>
+<p class="author">Juliana M.</p>
+<p class="author-info">29 anos · Perdeu 3kg</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"A parte sobre fome emocional mudou minha relação com a comida. Hoje como com consciência e sem culpa. Perdi 5kg sem sofrer."</p>
+<p class="author">Patrícia L.</p>
+<p class="author-info">52 anos · Perdeu 5kg</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"O plano de 30 dias é perfeito. É só seguir o passo a passo. Cada dia tem uma missão clara. Recomendo demais!"</p>
+<p class="author">Carlos E.</p>
+<p class="author-info">41 anos · Perdeu 6kg</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Já gastei fortunas com dietas e personal. Este guia custou R$27 e me deu mais resultado que tudo junto. Vale cada centavo!"</p>
+<p class="author">Fernanda R.</p>
+<p class="author-info">36 anos · Perdeu 7kg</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- GUARANTEE -->
+<div class="section section-darker">
+<div class="container">
+<div class="guarantee-box">
+<div class="seal">🛡️</div>
+<h3>Garantia Incondicional de 7 Dias</h3>
+<p>Eu acredito tanto na qualidade deste guia que ofereço uma <strong style="color: #d4af37;">garantia de 7 dias</strong>.</p>
+<p>Se por qualquer motivo você sentir que o ebook não é para você, basta enviar um e-mail e devolveremos <strong style="color: #d4af37;">100% do seu dinheiro</strong>.</p>
+<p>Sem perguntas, sem burocracia, sem ressentimento.</p>
+<p style="margin-top: 20px; color: #888;">O risco é todo nosso. Você só tem a ganhar.</p>
+</div>
+</div>
+</div>
+
+<!-- PRICE / OFFER -->
+<div class="section section-dark" id="comprar">
+<div class="container">
+<h2>Comece Sua Transformação Hoje</h2>
+<p class="subtitle-text">Tudo o que você precisa para emagrecer com saúde, de uma vez por todas</p>
+<div class="price-box">
+<h3>📦 Pacote Completo "Emagrecendo com Saúde"</h3>
+<p style="color: #888; margin-bottom: 10px;">Ebook completo + 4 bônus exclusivos</p>
+<p class="old-price">De R$ 225,00 por</p>
+<p class="new-price">R$ 27,00</p>
+<p class="payment-info">ou 3x de R$ 9,00 no cartão</p>
+<ul class="includes">
+<li>Ebook completo (50+ páginas)</li>
+<li>Cardápio de 7 dias (Bônus)</li>
+<li>Lista de compras inteligente (Bônus)</li>
+<li>Tabela de acompanhamento (Bônus)</li>
+<li>Checklist diário (Bônus)</li>
+<li>Acesso imediato e vitalício</li>
+<li>Garantia de 7 dias</li>
+</ul>
+<a href="checkout.html" class="cta-btn">COMPRAR AGORA →</a>
+<p style="color: #666; margin-top: 15px; font-size: 0.9em;">🔒 Pagamento 100% seguro · Acesso imediato após a compra</p>
+</div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div class="section section-darker">
+<div class="container">
+<h2>Perguntas Frequentes</h2>
+<div style="margin-top: 40px;">
+<div class="faq-item">
+<details>
+<summary>Como vou receber o ebook?</summary>
+<p>Após a confirmação do pagamento, você recebe o link de acesso imediatamente por e-mail. O ebook está em formato digital (HTML/PDF) e pode ser acessado de qualquer dispositivo: celular, tablet ou computador.</p>
+</details>
+</div>
+<div class="faq-item">
+<details>
+<summary>Preciso ter experiência com exercícios?</summary>
+<p>Não! O guia inclui um plano de adaptação para iniciantes, começando com caminhadas e exercícios de peso corporal. A progressão é gradativa e segura.</p>
+</details>
+</div>
+<div class="faq-item">
+<details>
+<summary>As receitas são difíceis de fazer?</summary>
+<p>Absolutamente não. Todas as 17 receitas foram pensadas para serem práticas, com ingredientes acessíveis e fáceis de encontrar. Algumas levam menos de 15 minutos.</p>
+</details>
+</div>
+<div class="faq-item">
+<details>
+<summary>Funciona para homens e mulheres?</summary>
+<p>Sim! O guia foi desenvolvido para ambos os sexos. As fórmulas de cálculo calórico incluem variações para homens e mulheres, e os treinos são adaptáveis.</p>
+</details>
+</div>
+<div class="faq-item">
+<details>
+<summary>Preciso comprar equipamentos ou suplementos?</summary>
+<p>Não. O ebook inclui um treino completo em casa usando apenas o peso do corpo. Não há necessidade de equipamentos nem suplementos. Tudo é baseado em alimentação natural.</p>
+</details>
+</div>
+<div class="faq-item">
+<details>
+<summary>E se eu não gostar?</summary>
+<p>Você tem 7 dias de garantia incondicional. Se não gostar por qualquer motivo, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+</details>
+</div>
+<div class="faq-item">
+<details>
+<summary>Em quanto tempo vou ver resultados?</summary>
+<p>Seguindo o plano de 30 dias com consistência, a perda esperada é de 2 a 4kg de gordura no primeiro mês. Mas o mais importante é que você criará hábitos para continuar emagrecendo e mantendo o peso a longo prazo.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="section section-dark" style="background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f3460 100%); text-align: center;">
+<div class="container">
+<h2 style="margin-bottom: 30px;">Não Deixe Para Depois</h2>
+<p style="font-size: 1.3em; color: #ccc; max-width: 600px; margin: 0 auto 30px;">Cada dia que você adia é um dia a mais que você fica longe do corpo e da saúde que deseja. A decisão de mudar começa agora.</p>
+<p style="font-size: 2.5em; color: #d4af37; margin: 20px 0;"><strong>R$ 27,00</strong></p>
+<p style="color: #888; margin-bottom: 30px;">Pagamento único · Acesso vitalício · Garantia de 7 dias</p>
+<a href="checkout.html" class="cta-btn">QUERO TRANSFORMAR MINHA VIDA →</a>
+<p style="color: #666; margin-top: 20px; font-size: 0.85em;">⚠️ Esta é uma oferta promocional e pode ser encerrada a qualquer momento.</p>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p><strong>Emagrecendo com Saúde</strong> — O Guia Definitivo</p>
+<p style="margin-top: 10px;">© 2026 Todos os direitos reservados · <a href="#">Contato</a> · <a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a></p>
+<p style="margin-top: 15px; font-size: 0.8em; color: #444;">Aviso: Este produto é um guia educacional. Não substitui acompanhamento médico ou nutricional individual. Consulte um profissional de saúde antes de iniciar qualquer programa de dieta ou exercício.</p>
+</div>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
